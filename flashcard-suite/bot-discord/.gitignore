@@ -1,0 +1,9 @@
+# Không commit token và thư viện cài đặt
+.env
+node_modules/
+npm-debug.log*
+*.log
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
