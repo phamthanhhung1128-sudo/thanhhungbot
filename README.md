@@ -5,6 +5,8 @@ Một dự án **Full-stack Node.js** gồm hai phần chạy song song trên c�
 1. **Discord Bot** phát nhạc từ thư viện MP3 nội bộ — hỗ trợ cả **Slash Command** (`/play`) và **Prefix Command** (`hplay`), menu chọn nhạc bằng dropdown có phân trang, nút điều khiển, chế độ lặp và tự rời kênh khi hết nhạc.
 2. **Website học tập “Focus Studio”** (Express + Tailwind + JS thuần) — Pomodoro, to-do list, ghi chú nhanh và trình phát nhạc dùng chung thư mục `./music` với bot.
 
+> 🆕 **Bộ dự án bổ sung độc lập:** thư mục [`flashcard-suite/`](flashcard-suite/README.md) chứa một **bot Discord MP3 riêng** (menu chọn bài 25 option/trang, hàng đợi, 5 phút tự rời kênh) và **web học flashcard** 3 chế độ, chạy offline với localStorage. Xem hướng dẫn chi tiết tại [`flashcard-suite/README.md`](flashcard-suite/README.md).
+
 ![Giao diện Focus Studio trên máy tính](docs/preview-desktop.png)
 
 <details>
