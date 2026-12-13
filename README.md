@@ -347,7 +347,7 @@ Toàn bộ dữ liệu học tập nằm trong `localStorage` của trình duy�
 ## 🧪 Kiểm tra & tiện ích
 
 ```bash
-npm run check        # kiểm tra cú pháp, slash command, giới hạn Embed (238 assertions)
+npm run check        # kiểm tra cú pháp, slash command, giới hạn Embed (250+ assertions)
 npm run deploy       # đăng ký lại slash command thủ công
 npm run make:samples # tạo lại 8 bài nhạc demo
 npm run dev          # chạy với --watch
