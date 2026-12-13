@@ -17,13 +17,19 @@ Toàn bộ chữ trong giao diện là **tiếng Việt**. Trang không tải fo
 
 ![Toàn bộ trang trên máy tính](preview/desktop-full.webp)
 
+### Chế độ học bài
+
+Ẩn hero, phần khám phá và footer; thu gọn header; tự bật Pomodoro 25 phút và hiện thanh thoát ở đáy. Trạng thái được lưu vào `localStorage`, thoát nhanh bằng `Esc`.
+
+![Chế độ học bài trên máy tính](preview/desktop-study.webp)
+
 ---
 
 ## 1. Có gì trong trang?
 
 | Khu vực | Chức năng |
 | --- | --- |
-| **Hero carousel** | 3 slide minh họa, tự chuyển sau 8 giây, dừng khi rê chuột / focus / chuyển tab. Có nút ◀ ▶, dải tiến trình, phím ← → và vuốt trên điện thoại |
+| **Hero carousel** | 3 slide chân dung anime (chữ bên trái, ảnh bên phải), tự chuyển sau 8 giây, dừng khi rê chuột / focus / chuyển tab. Có nút ◀ ▶, dải tiến trình, phím ← → và vuốt trên điện thoại |
 | **Chủ đề nổi bật** | 2 thẻ chủ đề lớn (Tiếng Anh, Khoa học) + 3 chủ đề mở rộng; bấm thẻ để mở đúng bộ flashcard |
 | **Tìm kiếm** | Tìm theo từ, nghĩa, câu ví dụ hoặc tên chủ đề; kết quả bấm được để nhảy thẳng tới thẻ tương ứng. 5 từ khoá gần nhất được lưu lại |
 | **Mục tiêu hôm nay** | Vòng tròn tiến độ = 50% việc đã xong + 50% phút tập trung (mục tiêu 3 việc và 25 phút) |
@@ -34,6 +40,7 @@ Toàn bộ chữ trong giao diện là **tiếng Việt**. Trang không tải fo
 | **Ghi chú nhanh** | Tự lưu sau 0,5 giây, đếm ký tự, xoá có xác nhận |
 | **Tiến độ tuần** | Biểu đồ 7 ngày theo số phút tập trung, tổng tuần và chuỗi ngày liên tiếp |
 | **Hồ sơ** | Nhập tên hiển thị (không mật khẩu). Trên điện thoại vào **menu ☰ → Hồ sơ & tên hiển thị** |
+| **Chế độ học bài** | Công tắc lớn kiểu iOS trong thẻ “Chế độ học bài”: ẩn hero, phần khám phá và footer, thu gọn header, tự bật Pomodoro 25 phút và hiện thanh “Đang trong chế độ học bài” ở đáy. Trạng thái được lưu lại; `Esc` hoặc nút **Tắt** để thoát |
 
 ---
 
@@ -63,27 +70,31 @@ Trang dùng `localStorage`, nên nếu mở bằng `file://` hãy dùng một tr
 ```text
 anime-study/
 ├── README.md                  # Tài liệu này
-├── index.html                 # Toàn bộ markup (445 dòng)
+├── index.html                 # Toàn bộ markup
 ├── style.css                  # Design token + layout + responsive
 ├── script.js                  # Toàn bộ tương tác, không dependency
 ├── assets/
-│   ├── hero-1.webp            # Ảnh hero slide 1 (56 KB)
-│   ├── hero-2.webp            # Ảnh hero slide 2 (101 KB)
-│   ├── hero-3.webp            # Ảnh hero slide 3 (109 KB)
+│   ├── character-pink.webp    # Ảnh nhân vật hero 1 + avatar (74 KB)
+│   ├── character-brunette.webp# Ảnh nhân vật hero 2 + avatar (97 KB)
+│   ├── character-silver.webp  # Ảnh nhân vật hero 3 + avatar (113 KB)
+│   ├── study-mode-capy.webp   # Linh vật capybara của công tắc học bài (6.5 KB)
 │   ├── topic-english.webp     # Thẻ chủ đề Tiếng Anh (101 KB)
 │   ├── topic-science.webp     # Thẻ chủ đề Khoa học (141 KB)
 │   ├── mascot-timer.webp      # Linh vật Pomodoro (34 KB)
 │   ├── mascot-notes.webp      # Linh vật ghi chú (27 KB)
-│   └── *.png                  # Bản gốc độ phân giải cao của 7 ảnh trên
+│   └── *.png                  # Bản gốc độ phân giải cao của các ảnh trên
 └── preview/                   # Ảnh chụp QA (webp, nhẹ để xem nhanh)
     ├── desktop-hero.webp
     ├── desktop-full.webp
+    ├── desktop-study.webp
     ├── mobile-hero.webp
     ├── mobile-workspace.webp
     └── mobile-nav.webp
 ```
 
-Mọi hình minh họa đều được **tạo riêng cho dự án**, không dùng nhân vật có bản quyền. Bản `.webp` dùng để hiển thị, bản `.png` giữ lại làm nguồn chỉnh sửa.
+Ba ảnh nhân vật (`character-*`) và ảnh capybara (`study-mode-capy`) do **người dùng cung cấp**; các ảnh bìa chủ đề và linh vật còn lại được tạo riêng cho dự án. Bản `.webp` dùng để hiển thị, bản `.png` giữ lại làm nguồn chỉnh sửa.
+
+> ⚠️ Nếu đưa trang lên mạng công khai, bạn nên kiểm tra quyền sử dụng và ghi nguồn tác giả cho các ảnh nhân vật do mình cung cấp — một trong các ảnh có watermark của tác giả.
 
 ---
 
@@ -153,6 +164,7 @@ Kịch bản Puppeteer + Chromium headless (chỉ dùng trong lúc phát triển
 | Ghi chú: tự lưu, đếm ký tự, xoá | Đạt |
 | Hồ sơ: lưu tên, đồng bộ lời chào, đóng bằng Esc/backdrop | Đạt |
 | Tải lại trang: việc, ghi chú, tên, deck, thẻ đã nhớ, phút tập trung | Đạt |
+| Chế độ học bài: bật/tắt, ẩn khu vực, tự chạy Pomodoro, thanh thoát, giữ trạng thái sau reload, `Esc` | Đạt |
 | Tràn ngang 10 kích thước màn hình | Không tràn |
 
 > Ghi chú QA: máy chụp headless trong sandbox không có font emoji nên ảnh chụp hiển thị emoji thành ô vuông. Đây là hạn chế của môi trường chụp, không phải lỗi giao diện; trình duyệt bình thường hiển thị đầy đủ.
@@ -163,4 +175,5 @@ Kịch bản Puppeteer + Chromium headless (chỉ dùng trong lúc phát triển
 
 - Không có backend, không đồng bộ giữa các thiết bị — dữ liệu thuộc về từng trình duyệt.
 - Ba chủ đề mở rộng (Toán 12, Ngữ văn, Lịch sử) hiện là gợi ý tìm kiếm; muốn thêm bộ thẻ chỉ cần bổ sung object vào `DECKS` trong `script.js` và một thẻ chủ đề trong `index.html`.
+- Ảnh nhân vật nằm trong `assets/character-*.webp`; muốn đổi ảnh khác chỉ cần giữ nguyên tên file.
 - Có thể thay ảnh trong `assets/` bằng minh họa khác, giữ nguyên tên file là giao diện tự cập nhật.

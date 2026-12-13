@@ -40,6 +40,7 @@
       </nav>
 
       <div class="header-actions">
+        <span class="focus-badge" id="focusBadge" hidden><span aria-hidden="true"></span>Đang tập trung</span>
         <button class="btn btn-ghost header-login" type="button" id="openProfile">Đăng nhập</button>
         <button class="btn btn-primary header-start" type="button" id="startLearning">Bắt đầu học</button>
         <button class="nav-toggle" type="button" id="navToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav">
@@ -59,8 +60,8 @@
 
         <div class="hero-carousel" id="heroCarousel" tabindex="0" aria-roledescription="carousel" aria-label="Khám phá Study Mate">
           <div class="hero-slides">
-            <article class="hero-slide hero-slide--dark is-active" role="group" aria-roledescription="slide" aria-label="1 trên 3">
-              <img class="hero-art" src="assets/hero-1.webp" alt="Minh họa nữ sinh tóc tím ôm sách và tai nghe trong hành lang ngập nắng hồng" fetchpriority="high">
+            <article class="hero-slide hero-slide--dark hero-slide--portrait is-active" role="group" aria-roledescription="slide" aria-label="1 trên 3">
+              <img class="hero-art" src="assets/character-pink.webp" alt="Minh họa cô gái tóc hồng quàng khăn, đứng trước cửa hàng ánh đèn ấm" fetchpriority="high">
               <span class="hero-shade" aria-hidden="true"></span>
               <span class="hero-orbit" aria-hidden="true"></span>
               <div class="hero-copy">
@@ -75,8 +76,8 @@
               </div>
             </article>
 
-            <article class="hero-slide hero-slide--light" role="group" aria-roledescription="slide" aria-label="2 trên 3" aria-hidden="true">
-              <img class="hero-art" src="assets/hero-2.webp" alt="Hai bạn học sinh tóc xanh mint và cam cùng học bài bên cửa sổ lúc hoàng hôn" loading="lazy">
+            <article class="hero-slide hero-slide--light hero-slide--portrait hero-slide--warm" role="group" aria-roledescription="slide" aria-label="2 trên 3" aria-hidden="true">
+              <img class="hero-art" src="assets/character-brunette.webp" alt="Minh họa cô gái tóc nâu chụp ảnh tự sướng trong nắng chiều" loading="lazy">
               <span class="hero-shade" aria-hidden="true"></span>
               <div class="hero-copy">
                 <span class="hero-eyebrow">Học cùng nhau</span>
@@ -90,8 +91,8 @@
               </div>
             </article>
 
-            <article class="hero-slide hero-slide--light" role="group" aria-roledescription="slide" aria-label="3 trên 3" aria-hidden="true">
-              <img class="hero-art" src="assets/hero-3.webp" alt="Bàn học hồng bên cửa sổ hoa anh đào, có sổ, trà và mèo trắng đang ngủ" loading="lazy">
+            <article class="hero-slide hero-slide--light hero-slide--portrait hero-slide--lavender" role="group" aria-roledescription="slide" aria-label="3 trên 3" aria-hidden="true">
+              <img class="hero-art" src="assets/character-silver.webp" alt="Minh họa cô gái tóc bạc nhìn về phía ánh hoàng hôn" loading="lazy">
               <span class="hero-shade" aria-hidden="true"></span>
               <div class="hero-copy">
                 <span class="hero-eyebrow">Một góc nhỏ yên tĩnh</span>
@@ -223,7 +224,7 @@
           </div>
           <ul class="buddy-list">
             <li class="buddy-item">
-              <span class="buddy-avatar buddy-avatar--peach" aria-hidden="true">MA</span>
+              <span class="buddy-avatar buddy-avatar--peach"><img src="assets/character-pink.webp" alt="" width="38" height="38" loading="lazy"></span>
               <span class="buddy-copy">
                 <strong>Minh Anh</strong>
                 <small>Chuỗi 12 ngày · 320 thẻ</small>
@@ -231,15 +232,15 @@
               <button class="dismiss-button dismiss-button--small" type="button" data-dismiss aria-label="Ẩn Minh Anh">×</button>
             </li>
             <li class="buddy-item">
-              <span class="buddy-avatar buddy-avatar--mint" aria-hidden="true">GH</span>
+              <span class="buddy-avatar buddy-avatar--mint"><img src="assets/character-brunette.webp" alt="" width="38" height="38" loading="lazy"></span>
               <span class="buddy-copy">
-                <strong>Gia Huy</strong>
+                <strong>Khánh Linh</strong>
                 <small>8 phiên Pomodoro hôm nay</small>
               </span>
-              <button class="dismiss-button dismiss-button--small" type="button" data-dismiss aria-label="Ẩn Gia Huy">×</button>
+              <button class="dismiss-button dismiss-button--small" type="button" data-dismiss aria-label="Ẩn Khánh Linh">×</button>
             </li>
             <li class="buddy-item">
-              <span class="buddy-avatar buddy-avatar--lavender" aria-hidden="true">TV</span>
+              <span class="buddy-avatar buddy-avatar--lavender"><img src="assets/character-silver.webp" alt="" width="38" height="38" loading="lazy"></span>
               <span class="buddy-copy">
                 <strong>Thảo Vy</strong>
                 <small>Đang học Khoa học &amp; đời sống</small>
@@ -254,11 +255,22 @@
     <!-- ─────────────────────────  GÓC HỌC TẬP  ───────────────────────── -->
     <section class="workspace container" id="workspace" aria-labelledby="workspaceTitle">
       <div class="workspace-heading">
-        <div>
+        <div class="workspace-heading-copy">
           <span class="section-eyebrow">Góc học tập của bạn</span>
           <h2 id="workspaceTitle">Hôm nay mình học gì nhỉ?</h2>
+          <p class="workspace-sub">Mọi thứ được lưu ngay trên máy bạn. Không tài khoản, không gửi dữ liệu đi đâu.</p>
         </div>
-        <p>Mọi thứ được lưu ngay trên máy bạn. Không tài khoản, không gửi dữ liệu đi đâu.</p>
+
+        <div class="study-mode-card">
+          <img class="study-mode-capy" src="assets/study-mode-capy.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="study-mode-copy">
+            <strong>Chế độ học bài</strong>
+            <small>Ẩn bớt giao diện, chỉ còn góc học tập.</small>
+          </div>
+          <button class="study-switch" type="button" id="studyModeToggle" role="switch" aria-checked="false" aria-label="Bật chế độ học bài">
+            <span class="study-switch-knob"></span>
+          </button>
+        </div>
       </div>
 
       <div class="workspace-grid">
@@ -418,7 +430,7 @@
         <a href="../flashcard-suite/README.md">Tài liệu dự án</a>
       </nav>
 
-      <p class="footer-note">Hình minh họa được tạo riêng cho dự án. Không có tài khoản, không quảng cáo, không gửi dữ liệu đi đâu.</p>
+      <p class="footer-note">Một số ảnh nhân vật do bạn cung cấp, phần còn lại được tạo riêng cho dự án. Không có tài khoản, không quảng cáo, không gửi dữ liệu đi đâu.</p>
     </div>
   </footer>
 
@@ -438,6 +450,12 @@
       </form>
       <p class="modal-note">Không có tài khoản, không mật khẩu, không gửi dữ liệu đi đâu cả.</p>
     </div>
+  </div>
+
+  <div class="focus-dock" id="focusDock" hidden>
+    <span class="focus-dock-dot" aria-hidden="true"></span>
+    <span>Đang trong chế độ học bài</span>
+    <button type="button" id="focusDockExit">Tắt</button>
   </div>
 
   <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="false"></div>

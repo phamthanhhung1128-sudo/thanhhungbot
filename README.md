@@ -7,7 +7,7 @@ Một dự án **Full-stack Node.js** gồm hai phần chạy song song trên c�
 
 > 🆕 **Bộ dự án bổ sung độc lập:** thư mục [`flashcard-suite/`](flashcard-suite/README.md) chứa một **bot Discord MP3 riêng** (menu chọn bài 25 option/trang, hàng đợi, 5 phút tự rời kênh) và **web học flashcard** 3 chế độ, chạy offline với localStorage. Xem hướng dẫn chi tiết tại [`flashcard-suite/README.md`](flashcard-suite/README.md).
 
-> 🌸 **Giao diện học tập mới:** thư mục [`anime-study/`](anime-study/README.md) là một landing page + góc học tập phong cách pastel anime, chạy offline hoàn toàn: carousel minh họa, Pomodoro, việc cần làm, 45 flashcard, ghi chú và biểu đồ tuần. Ảnh minh họa được tạo riêng, không dùng font/CDN bên ngoài. Xem [`anime-study/README.md`](anime-study/README.md).
+> 🌸 **Giao diện học tập mới:** thư mục [`anime-study/`](anime-study/README.md) là một landing page + góc học tập phong cách pastel anime, chạy offline hoàn toàn: carousel minh họa, Pomodoro, việc cần làm, 45 flashcard, ghi chú và biểu đồ tuần. Ảnh nhân vật lấy từ tệp người dùng cung cấp, phần minh họa khác được tạo riêng; không dùng font/CDN bên ngoài. Xem [`anime-study/README.md`](anime-study/README.md).
 
 ![Giao diện Focus Studio trên máy tính](docs/preview-desktop.png)
 

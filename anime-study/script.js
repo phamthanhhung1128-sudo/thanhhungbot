@@ -132,6 +132,7 @@
       ],
       notes: '',
       activeDeck: 'english',
+      studyMode: false,
       decks: {
         english: { known: [], index: 0 },
         science: { known: [], index: 0 }
@@ -162,6 +163,7 @@
       if (parsed.activeDeck === 'english' || parsed.activeDeck === 'science') {
         state.activeDeck = parsed.activeDeck;
       }
+      state.studyMode = parsed.studyMode === true;
       state.profile.name = typeof parsed.profile?.name === 'string' ? parsed.profile.name.slice(0, 24) : '';
       state.notes = typeof parsed.notes === 'string' ? parsed.notes.slice(0, 4000) : '';
       if (Array.isArray(parsed.tasks)) {
@@ -392,8 +394,17 @@
 
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
-    if (profileModal && !profileModal.hidden) closeProfileModal();
-    closeNav();
+    if (profileModal && !profileModal.hidden) {
+      closeProfileModal();
+      return;
+    }
+    if (mainNav && mainNav.classList.contains('is-open')) {
+      closeNav();
+      return;
+    }
+    if (document.body.classList.contains('is-study-mode')) {
+      applyStudyMode(false, { announce: true });
+    }
   });
 
   updateProfileButton();
@@ -694,6 +705,55 @@
   startLearning?.addEventListener('click', function () {
     closeNav();
     startFocusAndReveal();
+  });
+
+  /* ─────────────────────────  Chế độ học bài  ───────────────────────── */
+
+  var studyModeToggle = $('studyModeToggle');
+  var focusDock = $('focusDock');
+  var focusDockExit = $('focusDockExit');
+  var focusBadge = $('focusBadge');
+
+  function applyStudyMode(on, options) {
+    var opts = options || {};
+    var next = Boolean(on);
+
+    state.studyMode = next;
+    document.body.classList.toggle('is-study-mode', next);
+
+    if (studyModeToggle) {
+      studyModeToggle.setAttribute('aria-checked', String(next));
+      studyModeToggle.setAttribute('aria-label', next ? 'Tắt chế độ học bài' : 'Bật chế độ học bài');
+    }
+    if (focusDock) focusDock.hidden = !next;
+    if (focusBadge) focusBadge.hidden = !next;
+
+    if (next) {
+      closeNav();
+      if (opts.scroll) scrollToTarget('#workspace');
+      if (opts.startTimer && !timerRunning) {
+        if (timerMode !== 'focus') setMode('focus');
+        startTimer();
+      }
+    }
+
+    if (opts.announce) {
+      toast(
+        next ? 'Đã bật chế độ học bài. Tập trung 25 phút nhé! 🌿' : 'Đã tắt chế độ học bài.',
+        next ? 'success' : undefined
+      );
+    }
+
+    saveState();
+  }
+
+  studyModeToggle?.addEventListener('click', function () {
+    var next = !document.body.classList.contains('is-study-mode');
+    applyStudyMode(next, { scroll: next, startTimer: next, announce: true });
+  });
+
+  focusDockExit?.addEventListener('click', function () {
+    applyStudyMode(false, { announce: true });
   });
 
   /* ─────────────────────────  Việc cần làm  ───────────────────────── */
@@ -1290,6 +1350,7 @@
   renderWeekChart();
   updateGoal();
   updateProfileButton();
+  applyStudyMode(state.studyMode, {});
 
   if (heroSlides.length) {
     showSlide(0);
