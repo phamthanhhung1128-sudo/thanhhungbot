@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="vi" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07090d" />
+    <meta
+      name="description"
+      content="Focus Studio — góc học tập tối giản: Pomodoro, to-do list, ghi chú nhanh và nhạc lo-fi lấy trực tiếp từ thư viện của Discord bot."
+    />
+    <title>Focus Studio · Góc học tập</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/tailwind.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b0d13'/%3E%3Cg stroke='%238b93ff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M18 40V26'/%3E%3Cpath d='M32 46V18'/%3E%3Cpath d='M46 36V28'/%3E%3C/g%3E%3C/svg%3E"
+    />
+  </head>
+
+  <body class="relative">
+    <!-- Sprite icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l11-6.8a1 1 0 0 0 0-1.7l-11-6.8A1 1 0 0 0 8 5.2Z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M9.5 5v14M14.5 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24">
+        <path d="M18.5 5.6v12.8a.8.8 0 0 1-1.24.66L9 13v6.9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+        <path d="M6 5v14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 24 24">
+        <path d="M5.5 5.6v12.8a.8.8 0 0 0 1.24.66L15 13v6.9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+        <path d="M18 5v14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24">
+        <path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-repeat-one" viewBox="0 0 24 24">
+        <path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M11.5 10.5h1.2V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path d="M11 5 6.5 9H2.5v6h4L11 19V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" />
+        <path d="M15.4 8.6a5 5 0 0 1 0 6.8M18.4 5.6a9 9 0 0 1 0 12.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="9" cy="7" r="2.2" fill="#0b0d13" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="15" cy="12" r="2.2" fill="#0b0d13" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="8" cy="17" r="2.2" fill="#0b0d13" stroke="currentColor" stroke-width="1.6" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24">
+        <path d="M6 5.2v13.6a1 1 0 0 0 1.5.86l9.5-6.8a1 1 0 0 0 0-1.72L7.5 4.34A1 1 0 0 0 6 5.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" />
+        <path d="M19 5v14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4.8c0-.4.4-.8.8-.8h4.4c.4 0 .8.4.8.8V7M18.5 7l-.7 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5.5 7M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" fill="none" />
+        <path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+      </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path d="M12 3s5 4.2 5 8.6c0 2.9-2.2 5.4-5 5.4s-5-2.5-5-5.4C7 7.2 12 3 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+        <path d="M12 21c-3.3-1.4-5-3.8-5-6.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.3l-1.8-5.7L4.5 10.8 10.2 9 12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24">
+        <rect x="4" y="8" width="16" height="11" rx="3.5" stroke="currentColor" stroke-width="1.6" fill="none" />
+        <path d="M12 8V4.8M9.5 13.5h.01M14.5 13.5h.01M8.5 21v-2M15.5 21v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24">
+        <path d="M15.5 4.5 19.5 8.5 9 19H5v-4L15.5 4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+        <path d="M13.5 6.5 17.5 10.5" stroke="currentColor" stroke-width="1.6" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+    </svg>
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/75 backdrop-blur-xl">
+      <div class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <a href="/" class="group flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-accent to-mint shadow-glow transition group-hover:brightness-110">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-ink-950" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M6 15V9" /><path d="M12 18V6" /><path d="M18 14V10" />
+            </svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block font-display text-[15px] font-semibold tracking-tight text-white">Focus Studio</span>
+            <span class="block text-[11px] text-mist-500">ThanhHung Bot · Study room</span>
+          </span>
+        </a>
+
+        <div class="ml-auto flex items-center gap-2 sm:gap-3">
+          <div id="bot-status" class="status-pill" title="Trạng thái Discord bot">
+            <span class="dot"></span>
+            <span id="bot-status-text">Đang kiểm tra…</span>
+          </div>
+
+          <div class="hidden items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.03] px-3 py-1.5 sm:flex">
+            <span id="clock" class="font-mono text-sm tabular-nums text-white">--:--</span>
+            <span class="h-3 w-px bg-white/10"></span>
+            <span id="date" class="text-[11px] text-mist-500">—</span>
+          </div>
+
+          <a
+            id="invite-link"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-ghost hidden h-9 gap-1.5 px-3.5 text-[11px] md:inline-flex"
+          >
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5"><use href="#i-bot" /></svg>
+            Mời bot
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Hero ───────────────────────────────────────────────── -->
+    <section class="relative z-10 mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-accent/80">
+            <span class="inline-block h-px w-6 bg-accent/50"></span>
+            Deep work companion
+          </p>
+          <h1 id="greeting" class="mt-3 font-display text-[26px] font-semibold leading-tight tracking-tight text-white sm:text-[34px]">
+            Chào bạn 👋
+          </h1>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-mist-500">
+            Một chỗ yên tĩnh để học. Bật Pomodoro, chọn nhạc, ghi lại việc cần làm — mọi dữ liệu chỉ lưu trên máy bạn.
+          </p>
+        </div>
+
+        <div class="flex gap-2">
+          <div class="mini-stat">
+            <span class="inline-flex items-center gap-1.5 text-mist-500"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5"><use href="#i-clock" /></svg>Hôm nay</span>
+            <strong id="hero-minutes">0 phút</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="inline-flex items-center gap-1.5 text-mist-500"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5"><use href="#i-flame" /></svg>Chuỗi</span>
+            <strong id="hero-streak">0 ngày</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Main ───────────────────────────────────────────────── -->
+    <main class="relative z-10 mx-auto max-w-7xl space-y-5 px-4 pb-20 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+      <!-- Hàng 1: Pomodoro + Nhạc -->
+      <section class="grid gap-5 lg:grid-cols-12">
+        <!-- Pomodoro -->
+        <article class="card p-5 sm:p-7 lg:col-span-7 xl:col-span-8">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="card-title flex items-center gap-2">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-accent"><use href="#i-clock" /></svg>
+                Pomodoro
+              </h2>
+              <p class="card-sub">Học sâu theo nhịp, nghỉ đúng lúc.</p>
+            </div>
+            <button id="pomo-settings-toggle" class="icon-btn" type="button" aria-label="Tuỳ chỉnh Pomodoro" aria-expanded="false">
+              <svg viewBox="0 0 24 24" class="h-4 w-4"><use href="#i-settings" /></svg>
+            </button>
+          </div>
+
+          <div id="pomo-modes" class="mt-5 flex flex-wrap gap-2">
+            <button type="button" class="chip chip-active" data-mode="focus">Học</button>
+            <button type="button" class="chip" data-mode="short">Nghỉ ngắn</button>
+            <button type="button" class="chip" data-mode="long">Nghỉ dài</button>
+          </div>
+
+          <div class="mt-6 flex flex-col items-center">
+            <div class="relative grid place-items-center">
+              <svg class="h-[248px] w-[248px] -rotate-90 sm:h-[292px] sm:w-[292px]" viewBox="0 0 300 300" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#8b93ff" />
+                    <stop offset="100%" stop-color="#7ee7c7" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="150" cy="150" r="132" />
+                <circle id="pomo-ring" class="ring-progress" cx="150" cy="150" r="132" stroke-dasharray="829.38" stroke-dashoffset="0" />
+              </svg>
+              <div class="absolute inset-0 grid place-items-center">
+                <div class="text-center">
+                  <p id="pomo-mode-label" class="text-[10px] uppercase tracking-[0.32em] text-mist-500">Đang học</p>
+                  <p id="pomo-time" class="mt-2 font-mono text-[56px] font-light leading-none tabular-nums text-white sm:text-[68px]">25:00</p>
+                  <div id="pomo-dots" class="mt-5 flex items-center justify-center gap-1.5" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center gap-2.5">
+              <button id="pomo-reset" class="icon-btn h-12 w-12" type="button" aria-label="Đặt lại">
+                <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]"><use href="#i-reset" /></svg>
+              </button>
+              <button id="pomo-toggle" class="btn-primary h-12 min-w-[136px] px-7 text-sm" type="button">Bắt đầu</button>
+              <button id="pomo-skip" class="icon-btn h-12 w-12" type="button" aria-label="Chuyển giai đoạn">
+                <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]"><use href="#i-skip" /></svg>
+              </button>
+            </div>
+            <p class="mt-3 text-[11px] text-mist-700">Nhấn <span class="kbd">Space</span> để bắt đầu / tạm dừng</p>
+          </div>
+
+          <div id="pomo-settings" class="mt-6 hidden rounded-2xl border border-white/[0.07] bg-black/25 p-4 sm:p-5">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <label class="block">
+                <span class="mb-1.5 block text-[10px] uppercase tracking-[0.14em] text-mist-500">Học (phút)</span>
+                <input id="set-focus" class="field-number" type="number" min="1" max="180" step="1" value="25" />
+              </label>
+              <label class="block">
+                <span class="mb-1.5 block text-[10px] uppercase tracking-[0.14em] text-mist-500">Nghỉ ngắn</span>
+                <input id="set-short" class="field-number" type="number" min="1" max="60" step="1" value="5" />
+              </label>
+              <label class="block">
+                <span class="mb-1.5 block text-[10px] uppercase tracking-[0.14em] text-mist-500">Nghỉ dài</span>
+                <input id="set-long" class="field-number" type="number" min="1" max="90" step="1" value="15" />
+              </label>
+              <label class="block">
+                <span class="mb-1.5 block text-[10px] uppercase tracking-[0.14em] text-mist-500">Nghỉ dài sau</span>
+                <input id="set-longEvery" class="field-number" type="number" min="2" max="12" step="1" value="4" />
+              </label>
+            </div>
+
+            <div class="mt-4 flex flex-col gap-2.5 text-xs text-mist-300">
+              <label class="flex cursor-pointer items-center justify-between gap-3">
+                <span>Tự động chuyển sang giờ nghỉ</span>
+                <input id="set-autoStartBreak" type="checkbox" class="h-4 w-4 rounded border-white/20 bg-black/40 accent-accent" />
+              </label>
+              <label class="flex cursor-pointer items-center justify-between gap-3">
+                <span>Tự động bắt đầu phiên học mới</span>
+                <input id="set-autoStartFocus" type="checkbox" class="h-4 w-4 rounded border-white/20 bg-black/40 accent-accent" />
+              </label>
+              <label class="flex cursor-pointer items-center justify-between gap-3">
+                <span>Âm thanh báo khi hết giờ</span>
+                <input id="set-sound" type="checkbox" class="h-4 w-4 rounded border-white/20 bg-black/40 accent-accent" checked />
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 divide-x divide-white/[0.06] rounded-2xl border border-white/[0.06] bg-white/[0.02] py-3.5 text-center">
+            <div>
+              <p id="pomo-stat-sessions" class="stat-value">0</p>
+              <p class="stat-label">Phiên hôm nay</p>
+            </div>
+            <div>
+              <p id="pomo-stat-minutes" class="stat-value">0</p>
+              <p class="stat-label">Phút tập trung</p>
+            </div>
+            <div>
+              <p id="pomo-stat-streak" class="stat-value">0</p>
+              <p class="stat-label">Chuỗi ngày</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Music -->
+        <article class="card flex flex-col p-5 sm:p-7 lg:col-span-5 xl:col-span-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="card-title flex items-center gap-2">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-mint"><use href="#i-volume" /></svg>
+                Nhạc học tập
+              </h2>
+              <p class="card-sub"><span id="music-count">0</span> bài · <code class="font-mono text-mist-700">./music</code></p>
+            </div>
+            <button id="music-refresh" class="icon-btn" type="button" aria-label="Quét lại thư viện nhạc">
+              <svg viewBox="0 0 24 24" class="h-4 w-4"><use href="#i-refresh" /></svg>
+            </button>
+          </div>
+
+          <div class="mt-6 flex items-center gap-4">
+            <div id="music-disc" class="disc" aria-hidden="true"></div>
+            <div class="min-w-0 flex-1">
+              <p id="music-label" class="text-[10px] uppercase tracking-[0.24em] text-mist-500">Sẵn sàng</p>
+              <h3 id="music-title" class="mt-1.5 truncate font-display text-lg font-semibold text-white">Chưa chọn bài</h3>
+              <p id="music-artist" class="mt-0.5 truncate text-[11px] text-mist-500">Chọn một bài trong danh sách</p>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <input id="music-seek" class="range" type="range" min="0" max="1000" step="1" value="0" aria-label="Tiến trình bài hát" />
+            <div class="mt-1.5 flex justify-between font-mono text-[10px] text-mist-700">
+              <span id="music-current-time">0:00</span>
+              <span id="music-duration">0:00</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-center gap-2.5">
+            <button id="music-shuffle" class="icon-btn-sm" type="button" aria-label="Trộn bài" title="Trộn bài">
+              <svg viewBox="0 0 24 24" class="h-4 w-4"><use href="#i-shuffle" /></svg>
+            </button>
+            <button id="music-prev" class="icon-btn" type="button" aria-label="Bài trước">
+              <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]"><use href="#i-prev" /></svg>
+            </button>
+            <button id="music-play" class="play-btn h-14 w-14" type="button" aria-label="Phát / tạm dừng">
+              <svg viewBox="0 0 24 24" class="ml-0.5 h-6 w-6"><use id="music-play-icon" href="#i-play" /></svg>
+            </button>
+            <button id="music-next" class="icon-btn" type="button" aria-label="Bài tiếp">
+              <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]"><use href="#i-next" /></svg>
+            </button>
+            <button id="music-repeat" class="icon-btn-sm" type="button" aria-label="Chế độ lặp" title="Chế độ lặp">
+              <svg viewBox="0 0 24 24" class="h-4 w-4"><use id="music-repeat-icon" href="#i-repeat" /></svg>
+            </button>
+          </div>
+
+          <div class="mt-4 flex items-center gap-3">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-mist-500"><use href="#i-volume" /></svg>
+            <input id="music-volume" class="range range-sm flex-1" type="range" min="0" max="100" step="1" value="70" aria-label="Âm lượng" />
+            <span id="music-volume-label" class="w-9 text-right font-mono text-[10px] text-mist-700">70%</span>
+          </div>
+
+          <div class="mt-5">
+            <input id="music-search" class="field py-2.5 text-xs" type="search" placeholder="Tìm bài hoặc nghệ sĩ…" aria-label="Tìm bài hát" />
+          </div>
+
+          <ul id="music-list" class="scroll-thin list-fade mt-3 max-h-[268px] flex-1 space-y-0.5 overflow-y-auto pb-1 pr-0.5" aria-label="Danh sách nhạc"></ul>
+
+          <div id="music-empty" class="mt-3 hidden rounded-2xl border border-dashed border-white/10 bg-white/[0.015] px-4 py-5 text-center">
+            <p class="text-xs text-mist-300">Thư viện đang trống</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-mist-700">
+              Thả file <code class="font-mono text-mist-500">.mp3</code> vào thư mục
+              <code class="font-mono text-mist-500">./music</code> rồi bấm nút quét lại.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Hàng 2: To-do + Notes -->
+      <section class="grid gap-5 lg:grid-cols-12">
+        <!-- Todo -->
+        <article class="card flex flex-col p-5 sm:p-7 lg:col-span-7">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="card-title flex items-center gap-2">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-sand"><use href="#i-list" /></svg>
+                Việc cần làm
+              </h2>
+              <p class="card-sub"><span id="todo-count">0 việc</span> · tự lưu trên trình duyệt</p>
+            </div>
+            <button id="todo-clear-done" class="btn-ghost h-8 px-3 text-[11px]" type="button">Xoá việc xong</button>
+          </div>
+
+          <form id="todo-form" class="mt-5 flex gap-2" autocomplete="off">
+            <input id="todo-input" class="field" type="text" maxlength="180" placeholder="Thêm việc cần làm… ví dụ: Ôn chương 3 Giải tích" aria-label="Việc cần làm mới" />
+            <button type="submit" class="btn-primary h-[46px] w-[46px] shrink-0" aria-label="Thêm việc">
+              <svg viewBox="0 0 24 24" class="h-5 w-5"><use href="#i-plus" /></svg>
+            </button>
+          </form>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <button type="button" class="chip chip-active" data-filter="all">Tất cả</button>
+            <button type="button" class="chip" data-filter="active">Đang làm</button>
+            <button type="button" class="chip" data-filter="done">Đã xong</button>
+            <div class="ml-auto flex items-center gap-2">
+              <div class="h-1.5 w-24 overflow-hidden rounded-full bg-white/[0.07]">
+                <div id="todo-progress" class="h-full w-0 rounded-full bg-gradient-to-r from-accent to-mint transition-all duration-500"></div>
+              </div>
+              <span id="todo-progress-label" class="font-mono text-[10px] text-mist-500">0/0</span>
+            </div>
+          </div>
+
+          <ul id="todo-list" class="scroll-thin mt-4 min-h-0 flex-1 space-y-2 overflow-y-auto pr-1"></ul>
+
+          <div id="todo-empty" class="mt-4 hidden min-h-[120px] flex-1">
+            <div class="grid h-full place-items-center rounded-2xl border border-dashed border-white/10 bg-white/[0.015] px-4 py-6 text-center">
+              <div>
+                <p class="text-xs text-mist-300">Chưa có việc nào</p>
+                <p class="mt-1 text-[11px] text-mist-700">Thêm việc đầu tiên để bắt đầu một ngày tập trung.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Notes -->
+        <article class="card flex flex-col p-5 sm:p-7 lg:col-span-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="card-title flex items-center gap-2">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-accent"><use href="#i-pen" /></svg>
+                Ghi chú nhanh
+              </h2>
+              <p class="card-sub">Tự lưu sau mỗi lần gõ phím.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="notes-status" class="text-[10px] text-mist-700">Chưa có ghi chú</span>
+              <button id="notes-clear" class="icon-btn h-8 w-8" type="button" aria-label="Xoá ghi chú" title="Xoá ghi chú">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5"><use href="#i-trash" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="notes-input"
+            class="note-area scroll-thin mt-4 min-h-[244px] w-full flex-1 rounded-2xl border border-white/[0.07] bg-black/25 px-4 py-3.5 text-[13px] leading-relaxed text-mist-100 placeholder:text-mist-700 focus:border-accent/40 focus:outline-none focus:ring-2 focus:ring-accent/10"
+            placeholder="Ghi lại ý tưởng, công thức, từ vựng, deadline…&#10;&#10;Mọi thứ được lưu tự động trên máy bạn."
+            spellcheck="false"
+          ></textarea>
+
+          <div class="mt-3 flex items-center justify-between text-[10px] text-mist-700">
+            <span id="notes-words">0 từ · 0 ký tự</span>
+            <span>Ctrl / ⌘ + S để lưu ngay</span>
+          </div>
+        </article>
+      </section>
+
+      <footer class="pt-4 text-center">
+        <p class="text-[11px] leading-relaxed text-mist-700">
+          Focus Studio · <span id="year">2026</span> · Discord: <code class="font-mono text-mist-500">hhelp</code> /
+          <code class="font-mono text-mist-500">/help</code>
+          <span class="mx-1.5 text-mist-700">·</span>
+          Nhạc lấy từ thư mục <code class="font-mono text-mist-500">./music</code>
+        </p>
+        <p class="mt-1 text-[10px] text-mist-700/70">Dữ liệu Pomodoro, to-do và ghi chú chỉ nằm trong localStorage của bạn.</p>
+      </footer>
+    </main>
+
+    <!-- Toast -->
+    <div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-6 sm:items-end" aria-live="polite"></div>
+
+    <noscript>
+      <div class="fixed inset-0 z-[60] grid place-items-center bg-ink-950 p-6 text-center">
+        <div>
+          <h1 class="font-display text-xl text-white">Cần bật JavaScript</h1>
+          <p class="mt-2 text-sm text-mist-500">Pomodoro, to-do và trình phát nhạc đều chạy bằng JavaScript.</p>
+        </div>
+      </div>
+    </noscript>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
